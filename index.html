@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Farming Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🌱 Smart Farming Assistant</h1>
+    <p>Smart Solutions for Modern Agriculture</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#features">Features</a>
+    <a href="#about">About</a>
+</nav>
+
+<section class="hero" id="home">
+    <h2>Welcome to Smart Farming</h2>
+    <p>Helping farmers grow better crops with smart technology.</p>
+    <a href="#features" class="start-btn">Explore Features</a>
+</section>
+
+<section class="features" id="features">
+    <h2>Our Farming Tools</h2>
+
+    <div class="container">
+
+        <div class="card">
+            <span>🌾</span>
+            <h3>Crop Recommendation</h3>
+            <p>Find suitable crops based on soil conditions.</p>
+            <button class="tool-btn" onclick="showSection('crop-section')">
+                Recommend Crop
+            </button>
+        </div>
+
+        <div class="card">
+            <span>🍃</span>
+            <h3>Disease Detection</h3>
+            <p>Upload a plant leaf image for analysis.</p>
+            <button class="tool-btn" onclick="showSection('disease-section')">
+                Analyze Leaf
+            </button>
+        </div>
+
+        <div class="card">
+            <span>🌦️</span>
+            <h3>Weather Information</h3>
+            <p>Check live weather conditions.</p>
+            <button class="tool-btn" onclick="showSection('weather-section')">
+                Check Weather
+            </button>
+        </div>
+
+        <div class="card">
+            <span>🧪</span>
+            <h3>Fertilizer Suggestion</h3>
+            <p>Understand soil nutrient requirements.</p>
+            <button class="tool-btn" onclick="showSection('fertilizer-section')">
+                Suggest Fertilizer
+            </button>
+        </div>
+
+        <div class="card">
+            <span>💧</span>
+            <h3>Smart Irrigation</h3>
+            <p>Understand crop watering requirements.</p>
+            <button class="tool-btn" onclick="showSection('irrigation-section')">
+                Check Irrigation
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<!-- Crop Recommendation -->
+
+<section id="crop-section" class="tool-section" hidden>
+    <h2>🌾 Crop Recommendation</h2>
+
+    <form id="cropForm" class="tool-box">
+
+        <label for="nitrogen">Nitrogen (N)</label>
+        <input type="number" id="nitrogen" min="0" step="any" required>
+
+        <label for="phosphorus">Phosphorus (P)</label>
+        <input type="number" id="phosphorus" min="0" step="any" required>
+
+        <label for="potassium">Potassium (K)</label>
+        <input type="number" id="potassium" min="0" step="any" required>
+
+        <label for="temperature">Temperature (°C)</label>
+        <input type="number" id="temperature" step="any" required>
+
+        <label for="humidity">Humidity (%)</label>
+        <input type="number" id="humidity" min="0" max="100" required>
+
+        <label for="ph">Soil pH</label>
+        <input type="number" id="ph" min="0" max="14" step="any" required>
+
+        <label for="rainfall">Rainfall (mm)</label>
+        <input type="number" id="rainfall" min="0" step="any" required>
+
+        <button type="submit" class="tool-btn">Predict Crop</button>
+
+        <div id="result" class="result"></div>
+
+        <p class="note">
+            Educational rule-based demo. Nutrient and pH values
+            are not used in this prediction.
+        </p>
+
+    </form>
+</section>
+
+<!-- Disease Detection -->
+
+<section id="disease-section" class="tool-section" hidden>
+    <h2>🍃 Plant Leaf Analysis</h2>
+
+    <div class="tool-box">
+
+        <label for="leafImage">Upload a leaf image</label>
+        <input type="file" id="leafImage" accept="image/*">
+
+        <img id="preview" alt="Uploaded leaf" hidden>
+
+        <button class="tool-btn" onclick="analyzeLeaf()">
+            Analyze Leaf
+        </button>
+
+        <div id="diseaseResult" class="result"></div>
+
+        <p class="note">
+            Basic color analysis only, not a disease diagnosis.
+        </p>
+
+    </div>
+</section>
+
+<!-- Weather Information -->
+
+<section id="weather-section" class="tool-section" hidden>
+    <h2>🌦️ Weather Information</h2>
+
+    <div class="tool-box">
+
+        <form id="weatherForm">
+
+            <label for="city">Enter City Name</label>
+            <input type="text" id="city"
+                   placeholder="Example: Vijayawada" required>
+
+            <button type="submit" class="tool-btn">
+                Get Weather
+            </button>
+
+        </form>
+
+        <div id="weatherResult" class="result"></div>
+
+    </div>
+</section>
+
+<!-- Fertilizer Suggestion -->
+
+<section id="fertilizer-section" class="tool-section" hidden>
+    <h2>🧪 Fertilizer Suggestion</h2>
+
+    <form id="fertilizerForm" class="tool-box">
+
+        <label for="cropType">Select Crop</label>
+        <select id="cropType" required>
+            <option value="">Select a crop</option>
+            <option value="Rice">Rice</option>
+            <option value="Wheat">Wheat</option>
+            <option value="Maize">Maize</option>
+            <option value="Cotton">Cotton</option>
+            <option value="Tomato">Tomato</option>
+        </select>
+
+        <label for="nLevel">Nitrogen Level</label>
+        <select id="nLevel" required>
+            <option value="">Select level</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+        </select>
+
+        <label for="pLevel">Phosphorus Level</label>
+        <select id="pLevel" required>
+            <option value="">Select level</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+        </select>
+
+        <label for="kLevel">Potassium Level</label>
+        <select id="kLevel" required>
+            <option value="">Select level</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+        </select>
+
+        <button type="submit" class="tool-btn">
+            Get Suggestion
+        </button>
+
+        <div id="fertilizerResult" class="result"></div>
+
+        <p class="note">
+            Use soil-test results to select nutrient levels.
+            Confirm fertilizer type and quantity with a local
+            agricultural expert.
+        </p>
+
+    </form>
+</section>
+
+<!-- Smart Irrigation -->
+
+<section id="irrigation-section" class="tool-section" hidden>
+    <h2>💧 Smart Irrigation System</h2>
+
+    <form id="irrigationForm" class="tool-box">
+
+        <label for="moisture">Soil Moisture (%)</label>
+        <input type="number" id="moisture"
+               min="0" max="100" step="any" required>
+
+        <label for="rain">Rainfall (mm)</label>
+        <input type="number" id="rain"
+               min="0" step="any" required>
+
+        <button type="submit" class="tool-btn">
+            Check Irrigation
+        </button>
+
+        <div id="irrigationResult" class="result"></div>
+
+        <p class="note">
+            Educational irrigation guidance only.
+            Check actual soil moisture before watering.
+        </p>
+
+    </form>
+</section>
+
+<section id="about">
+    <h2>About the Project</h2>
+    <p>
+        Smart Farming Assistant helps farmers make better
+        decisions using digital farming tools.
+    </p>
+</section>
+
+<footer>
+    <p>© 2026 Smart Farming Assistant</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
